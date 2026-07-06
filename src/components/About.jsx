@@ -1,7 +1,47 @@
+import { useEffect, useRef, useState } from 'react'
 import { business } from '../data/site.js'
 import Reveal from './Reveal.jsx'
 
 const yearsOpen = new Date().getFullYear() - business.established
+
+// Counts up from 0 when scrolled into view, easing out near the end.
+function CountUp({ end, suffix = '' }) {
+  const ref = useRef(null)
+  const [value, setValue] = useState(0)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(end)
+      return
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        const start = performance.now()
+        const duration = 1400
+        const tick = (now) => {
+          const t = Math.min((now - start) / duration, 1)
+          setValue(Math.round(end * (1 - Math.pow(1 - t, 3))))
+          if (t < 1) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      },
+      { threshold: 0.5 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [end])
+
+  return (
+    <strong ref={ref}>
+      {value}
+      {suffix}
+    </strong>
+  )
+}
 
 export default function About() {
   return (
@@ -40,15 +80,15 @@ export default function About() {
           </p>
           <div className="about-stats">
             <div className="about-stat">
-              <strong>{yearsOpen}+</strong>
+              <CountUp end={yearsOpen} suffix="+" />
               <span>Years in Sunnyvale</span>
             </div>
             <div className="about-stat">
-              <strong>3</strong>
+              <CountUp end={3} />
               <span>Generations of Regulars</span>
             </div>
             <div className="about-stat">
-              <strong>6</strong>
+              <CountUp end={6} />
               <span>Days a Week</span>
             </div>
           </div>

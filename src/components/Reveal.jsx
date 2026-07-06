@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 
-// Wraps children in a div that fades/slides in when scrolled into view.
-// Pure CSS transitions — no animation library.
-export default function Reveal({ children, className = '', as: Tag = 'div' }) {
+// Wraps children in an element that fades/slides in when scrolled into view.
+// Pure CSS transitions — no animation library. Extra props (onClick, aria-*,
+// etc.) are passed through to the rendered element.
+export default function Reveal({ children, className = '', as: Tag = 'div', ...rest }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -24,7 +25,7 @@ export default function Reveal({ children, className = '', as: Tag = 'div' }) {
   }, [])
 
   return (
-    <Tag ref={ref} className={`reveal ${className}`}>
+    <Tag ref={ref} className={`reveal ${className}`} {...rest}>
       {children}
     </Tag>
   )

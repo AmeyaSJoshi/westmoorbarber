@@ -1,8 +1,10 @@
+import ScrollProgress from './components/ScrollProgress.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import InfoBar from './components/InfoBar.jsx'
-import Services from './components/Services.jsx'
-import StudentCuts from './components/StudentCuts.jsx'
+import Ticker from './components/Ticker.jsx'
+import Pricing from './components/Pricing.jsx'
+import Fresh from './components/Fresh.jsx'
 import About from './components/About.jsx'
 import Gallery from './components/Gallery.jsx'
 import Reviews from './components/Reviews.jsx'
@@ -14,13 +16,14 @@ import MobileCTA from './components/MobileCTA.jsx'
 export default function App() {
   return (
     <>
+      <ScrollProgress />
       <Nav />
       <main>
         <Hero />
         <InfoBar />
-        <div className="pole-line" aria-hidden="true" />
-        <Services />
-        <StudentCuts />
+        <Ticker />
+        <Pricing />
+        <Fresh />
         <About />
         <Gallery />
         <Reviews />

@@ -37,73 +37,54 @@ export const business = {
 }
 
 // ------------------------------------------------------------
-// SERVICES — durations and prices are PLACEHOLDERS until the
-// owner provides the real menu. Edit freely.
+// PRICING — the whole menu is two prices. The senior cut is
+// $10 less than the regular cut. Dollar amounts are
+// PLACEHOLDERS until the owner confirms the real prices.
 // ------------------------------------------------------------
-export const services = [
-  {
-    name: 'Classic Haircut',
-    description: 'A clean, traditional cut done right. Clippers, scissors, and a sharp finish around the neck and ears.',
-    duration: '30 min',
-    price: '$25',
-    cta: 'walk-in',
+export const pricing = {
+  haircut: {
+    name: 'Haircut',
+    price: '$30', // PLACEHOLDER — confirm with owner
+    description:
+      'Any cut, any style — fade, taper, crop, classic, or longer on top. Scissors, clippers, and a clean finish around the neck and ears.',
+    duration: '~30–40 min',
+    note: 'Walk in or call ahead',
   },
-  {
-    name: 'Student Cut',
-    description: 'Fresh fades, tapers, textured cuts, and clean lineups for high school and college students. Before school, after practice, or before the weekend.',
-    duration: '30 min',
-    price: '$20',
-    cta: 'call',
-    badge: 'Popular with students',
-  },
-  {
-    name: 'Kids Cut',
-    description: 'Patient, friendly haircuts for younger kids. Parents welcome chairside.',
-    duration: '25 min',
-    price: '$18',
-    cta: 'walk-in',
-  },
-  {
-    name: 'Fade / Taper Fade',
-    description: 'Low, mid, or high — blended clean with a crisp transition and a sharp finish.',
-    duration: '35 min',
-    price: '$28',
-    cta: 'call',
-  },
-  {
-    name: 'Skin Fade',
-    description: 'Down to the skin with a smooth blend. Razor-finished for the cleanest look.',
-    duration: '40 min',
-    price: '$30',
-    cta: 'call',
-  },
-  {
-    name: 'Lineup / Edge-Up',
-    description: 'A quick, precise refresh of your hairline, temples, and edges between cuts.',
-    duration: '15 min',
-    price: '$12',
-    cta: 'walk-in',
-  },
-  {
-    name: 'Beard Trim',
-    description: 'Shaped, trimmed, and lined up. Kept natural or squared off — your call.',
-    duration: '20 min',
-    price: '$15',
-    cta: 'walk-in',
-  },
-  {
-    name: 'Haircut + Beard',
-    description: 'The full reset. A fresh cut and a clean beard trim in one visit.',
-    duration: '50 min',
-    price: '$38',
-    cta: 'call',
-  },
-  {
+  senior: {
     name: 'Senior Cut',
-    description: 'A classic cut at a fair price for our longtime regulars and senior customers.',
-    duration: '30 min',
-    price: '$20',
-    cta: 'walk-in',
+    price: '$20', // PLACEHOLDER — always $10 less than the regular cut
+    description:
+      'Same chair, same care, ten dollars less. For our senior customers — including plenty who have been coming since the beginning.',
+    duration: '~30 min',
+    note: 'Walk in any time',
+  },
+}
+
+// Styles shown in the interactive "whatever you're going for" picker.
+export const styles = [
+  {
+    name: 'Fade',
+    blurb: 'Low, mid, or high — blended smooth with a crisp finish. The most-asked-for cut in the shop right now.',
+  },
+  {
+    name: 'Taper',
+    blurb: 'Clean around the ears and neckline, length kept up top. Sharp without going all the way down to skin.',
+  },
+  {
+    name: 'Classic',
+    blurb: 'Side part, crew cut, businessman’s trim — the cuts this shop has been getting right since 1963.',
+  },
+  {
+    name: 'Crop',
+    blurb: 'Textured on top, tight on the sides. Modern, low-maintenance, and grows out clean.',
+  },
+  {
+    name: 'Longer styles',
+    blurb: 'Keeping it long? We shape it, take the weight out, and clean up the edges without taking too much.',
+  },
+  {
+    name: 'Lineup',
+    blurb: 'Hairline, temples, and edges squared away. The finishing detail that makes the whole cut look intentional.',
   },
 ]
 
@@ -196,6 +177,10 @@ export const faqs = [
     a: 'Call 408-739-2911. No apps, no online booking — just call and we’ll set a time.',
   },
   {
+    q: 'How much is a haircut?',
+    a: 'One flat price for any cut — fades, tapers, classic cuts, whatever you’re going for. Seniors get the same cut for $10 less. Call 408-739-2911 to confirm current pricing.',
+  },
+  {
     q: 'What are your hours?',
     a: 'Monday through Saturday, 8:30 AM to 8:30 PM. Closed Sunday unless otherwise specified.',
   },
@@ -209,7 +194,7 @@ export const faqs = [
   },
   {
     q: 'Do you do kids’ cuts?',
-    a: 'Yes. Kids are welcome, and parents can stay chairside the whole time.',
+    a: 'Yes. Kids are welcome at the regular price, and parents can stay chairside the whole time.',
   },
   {
     q: 'Do you serve customers outside Sunnyvale?',
@@ -226,8 +211,7 @@ export const faqs = [
 // ------------------------------------------------------------
 export const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'Student Cuts', href: '#student-cuts' },
+  { label: 'Prices', href: '#prices' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'About', href: '#about' },
   { label: 'Location', href: '#location' },

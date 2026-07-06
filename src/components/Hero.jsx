@@ -21,8 +21,8 @@ export default function Hero() {
           <a href={business.phoneHref} className="btn btn-primary">
             Call {business.phoneDisplay}
           </a>
-          <a href="#services" className="btn btn-outline">
-            View Services
+          <a href="#prices" className="btn btn-outline">
+            See Prices
           </a>
           <a
             href={business.directionsUrl}
