@@ -4,6 +4,9 @@ import Reveal from './Reveal.jsx'
 export default function Reviews() {
   return (
     <section className="section section-light" id="reviews">
+      <span className="section-ghost" aria-hidden="true">
+        Locals
+      </span>
       <div className="container">
         <Reveal>
           <p className="section-kicker">Community</p>

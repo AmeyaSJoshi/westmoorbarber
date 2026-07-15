@@ -6,6 +6,9 @@ import Reveal from './Reveal.jsx'
 export default function Fresh() {
   return (
     <section className="section section-dark fresh" id="fresh">
+      <span className="section-ghost" aria-hidden="true">
+        Fresh
+      </span>
       <div className="container fresh-grid">
         <Reveal>
           <p className="section-kicker">The Standard</p>

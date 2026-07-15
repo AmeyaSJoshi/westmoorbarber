@@ -27,6 +27,9 @@ export default function Gallery() {
 
   return (
     <section className="section section-dark" id="gallery">
+      <span className="section-ghost" aria-hidden="true">
+        Shop
+      </span>
       <div className="container">
         <Reveal>
           <p className="section-kicker">The Shop</p>
@@ -43,7 +46,7 @@ export default function Gallery() {
               key={photo.src}
               as="button"
               type="button"
-              className={`gallery-item${photo.featured ? ' is-featured' : ''}`}
+              className={`gallery-item tilt${photo.featured ? ' is-featured' : ''}`}
               onClick={() => setLightbox(i)}
               aria-label={`View larger — ${photo.caption}`}
             >

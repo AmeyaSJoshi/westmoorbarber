@@ -7,6 +7,9 @@ export default function FAQ() {
 
   return (
     <section className="section section-light" id="faq">
+      <span className="section-ghost" aria-hidden="true">
+        FAQ
+      </span>
       <div className="container">
         <Reveal>
           <p className="section-kicker">Questions</p>

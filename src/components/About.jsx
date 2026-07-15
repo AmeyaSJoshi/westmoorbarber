@@ -46,6 +46,9 @@ function CountUp({ end, suffix = '' }) {
 export default function About() {
   return (
     <section className="section section-cream" id="about">
+      <span className="section-ghost" aria-hidden="true">
+        Story
+      </span>
       <div className="container about-grid">
         <Reveal className="about-photo">
           <img

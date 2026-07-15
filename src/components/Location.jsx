@@ -1,10 +1,14 @@
 import { business } from '../data/site.js'
 import { PhoneIcon, PinIcon, ClockIcon, MailIcon, WalkIcon } from './Icons.jsx'
+import OpenStatus from './OpenStatus.jsx'
 import Reveal from './Reveal.jsx'
 
 export default function Location() {
   return (
     <section className="section section-dark" id="location">
+      <span className="section-ghost" aria-hidden="true">
+        Visit
+      </span>
       <div className="container">
         <Reveal>
           <p className="section-kicker">Find Us</p>
@@ -44,6 +48,9 @@ export default function Location() {
                 <strong>Hours</strong>
                 <p>{business.hours.long}</p>
                 <small>{business.hours.closed}</small>
+                <div className="location-open">
+                  <OpenStatus />
+                </div>
               </div>
             </div>
             <div className="location-row">

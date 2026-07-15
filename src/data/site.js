@@ -29,6 +29,10 @@ export const business = {
     display: 'Mon–Sat, 8:30 AM–8:30 PM',
     long: 'Monday through Saturday, 8:30 AM to 8:30 PM',
     closed: 'Closed Sunday unless otherwise specified',
+    // Structured hours used by the live "Open now" indicator.
+    openMinutes: 8 * 60 + 30, // 8:30 AM
+    closeMinutes: 20 * 60 + 30, // 8:30 PM
+    days: [1, 2, 3, 4, 5, 6], // Mon–Sat (0 = Sunday)
   },
   walkIns: 'Walk-ins welcome',
   appointments: 'Call for appointments',

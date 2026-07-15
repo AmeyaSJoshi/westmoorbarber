@@ -36,6 +36,9 @@ export default function Pricing() {
 
   return (
     <section className="section section-light" id="prices">
+      <span className="section-ghost" aria-hidden="true">
+        Prices
+      </span>
       <div className="container">
         <Reveal>
           <p className="section-kicker">Prices</p>
@@ -47,7 +50,7 @@ export default function Pricing() {
         </Reveal>
 
         <div className="price-cards">
-          <Reveal className="price-card price-card-main" as="article">
+          <Reveal className="price-card price-card-main tilt" as="article">
             <div className="price-pole" aria-hidden="true" />
             <h3 className="price-name">{haircut.name}</h3>
             <p className="price-amount">{haircut.price}</p>
@@ -61,7 +64,7 @@ export default function Pricing() {
             </a>
           </Reveal>
 
-          <Reveal className="price-card" as="article">
+          <Reveal className="price-card tilt" as="article">
             <span className="price-save">Save $10</span>
             <h3 className="price-name">{senior.name}</h3>
             <p className="price-amount">{senior.price}</p>
