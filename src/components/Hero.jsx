@@ -1,9 +1,73 @@
+import { useEffect, useRef, useState } from 'react'
 import { business } from '../data/site.js'
 import OpenStatus from './OpenStatus.jsx'
 
-export default function Hero() {
+// Badge copy shifts with the time of day.
+function timeBadge() {
+  const h = new Date().getHours()
+  if (h >= 5 && h < 11) return 'Fresh cuts before school & work'
+  if (h >= 11 && h < 16) return 'Walk-ins rolling all afternoon'
+  if (h >= 16 && h < 21) return 'Open till 8:30 tonight'
+  return 'See you tomorrow at 8:30 AM'
+}
+
+// Confetti of scissors and poles that erupts when the pole is clicked.
+function PoleBurst() {
+  const bits = Array.from({ length: 12 }, (_, i) => ({
+    dx: (Math.random() * 2 - 1) * 130,
+    dy: -50 - Math.random() * 130,
+    rot: (Math.random() * 2 - 1) * 320,
+    delay: Math.random() * 0.12,
+    char: ['✂️', '💈', '✨'][i % 3],
+  }))
   return (
-    <section className="hero" id="home">
+    <span className="pole-burst" aria-hidden="true">
+      {bits.map((b, i) => (
+        <span
+          key={i}
+          style={{
+            '--dx': `${b.dx}px`,
+            '--dy': `${b.dy}px`,
+            '--rot': `${b.rot}deg`,
+            animationDelay: `${b.delay}s`,
+          }}
+        >
+          {b.char}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+export default function Hero() {
+  const heroRef = useRef(null)
+  const [turbo, setTurbo] = useState(false)
+  const [burst, setBurst] = useState(0)
+
+  // Mouse parallax — background, ghost year, pole, and content drift
+  // at different depths. Desktop pointers only.
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = heroRef.current
+    if (!el) return
+    const onMove = (e) => {
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--par-x', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3))
+      el.style.setProperty('--par-y', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3))
+    }
+    el.addEventListener('mousemove', onMove, { passive: true })
+    return () => el.removeEventListener('mousemove', onMove)
+  }, [])
+
+  const spinPole = () => {
+    setTurbo(true)
+    setBurst((b) => b + 1)
+    setTimeout(() => setTurbo(false), 3000)
+  }
+
+  return (
+    <section className="hero" id="home" ref={heroRef}>
       <div className="hero-bg">
         <img
           src="/images/interior-wide.jpg"
@@ -14,20 +78,29 @@ export default function Hero() {
       </div>
 
       {/* Giant outlined year drifting behind the headline */}
-      <span className="hero-ghost" aria-hidden="true">
-        1963
+      <span className="hero-ghost-wrap" aria-hidden="true">
+        <span className="hero-ghost">1963</span>
       </span>
 
-      {/* CSS recreation of the shop's real pole — globe light and all */}
-      <div className="hero-pole" aria-hidden="true">
+      {/* CSS recreation of the shop's real pole. Click it. */}
+      <button
+        type="button"
+        className={`hero-pole${turbo ? ' turbo' : ''}`}
+        onClick={spinPole}
+        aria-label="Give the barber pole a spin"
+        title="Give it a spin"
+      >
         <span className="hero-pole-globe" />
         <span className="hero-pole-cap" />
         <span className="hero-pole-tube" />
         <span className="hero-pole-cap" />
-      </div>
+        {burst > 0 && <PoleBurst key={burst} />}
+      </button>
 
       <div className="container hero-content">
-        <span className="badge-1963">Serving Sunnyvale Since {business.established}</span>
+        <span className="badge-1963">
+          {timeBadge()} · Since {business.established}
+        </span>
         <h1 className="hero-title">
           <span className="hero-line">
             <span>Sunnyvale&rsquo;s</span>

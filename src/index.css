@@ -490,10 +490,12 @@ h1, h2, h3 {
   padding-top: 68px;
 }
 
+/* Bleeds past the edges so mouse parallax never shows a gap */
 .hero-bg {
   position: absolute;
-  inset: 0;
+  inset: -24px;
   z-index: -2;
+  transform: translate(calc(var(--par-x, 0) * -14px), calc(var(--par-y, 0) * -10px));
 }
 
 .hero-bg img {
@@ -525,6 +527,7 @@ h1, h2, h3 {
   padding-bottom: 64px;
   padding-top: 48px;
   max-width: 780px;
+  transform: translate(calc(var(--par-x, 0) * 6px), calc(var(--par-y, 0) * 4px));
 }
 
 .hero h1 {
@@ -568,19 +571,26 @@ h1, h2, h3 {
   color: var(--brass);
 }
 
-/* Giant outlined year drifting behind the content */
-.hero-ghost {
+/* Giant outlined year drifting behind the content.
+   The wrapper carries mouse parallax; the inner span keeps the
+   slow drift animation so the two transforms don't fight. */
+.hero-ghost-wrap {
   position: absolute;
   right: -2%;
   top: 14%;
   z-index: 1;
+  pointer-events: none;
+  transform: translate(calc(var(--par-x, 0) * 24px), calc(var(--par-y, 0) * 16px));
+}
+
+.hero-ghost {
+  display: block;
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(8rem, 24vw, 20rem);
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(244, 236, 221, 0.18);
-  pointer-events: none;
   user-select: none;
   animation: ghost-drift 16s ease-in-out infinite alternate;
 }
@@ -600,7 +610,8 @@ h1, h2, h3 {
   mix-blend-mode: overlay;
 }
 
-/* CSS barber pole — globe light, chrome caps, spinning stripes */
+/* CSS barber pole — globe light, chrome caps, spinning stripes.
+   It's a button: clicking it kicks the pole into turbo. */
 .hero-pole {
   position: absolute;
   right: 60px;
@@ -609,7 +620,58 @@ h1, h2, h3 {
   display: none;
   flex-direction: column;
   align-items: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.5));
+  transform: translate(calc(var(--par-x, 0) * -9px), calc(var(--par-y, 0) * -6px));
+}
+
+.hero-pole:focus-visible {
+  outline: 3px solid var(--brass-light);
+  outline-offset: 6px;
+  border-radius: 30px;
+}
+
+.hero-pole.turbo .hero-pole-tube {
+  animation-duration: 0.35s;
+}
+
+.hero-pole.turbo .hero-pole-globe {
+  animation: globe-flash 0.5s ease infinite;
+}
+
+@keyframes globe-flash {
+  50% {
+    box-shadow: 0 0 52px 20px rgba(242, 217, 140, 0.75);
+  }
+}
+
+/* Scissors-and-poles confetti burst */
+.pole-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pole-burst span {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  font-size: 20px;
+  animation: burst-fly 1.15s cubic-bezier(0.15, 0.6, 0.4, 1) forwards;
+}
+
+@keyframes burst-fly {
+  from {
+    transform: translate(-50%, 0) scale(0.5) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(1.15) rotate(var(--rot));
+    opacity: 0;
+  }
 }
 
 @media (min-width: 1100px) {
@@ -1777,6 +1839,115 @@ h1, h2, h3 {
 }
 
 /* ============================================================
+   SHAVE-TO-REVEAL STRIP
+   ============================================================ */
+.shave-strip {
+  position: relative;
+  height: 150px;
+  margin-top: 44px;
+  border-radius: var(--radius);
+  border: 2px solid rgba(24, 21, 18, 0.25);
+  box-shadow: var(--shadow-card);
+}
+
+.shave-under {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  border-radius: calc(var(--radius) - 2px);
+  overflow: hidden;
+  padding: 0 16px;
+}
+
+.shave-under p {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.15rem, 3.4vw, 2.1rem);
+  text-align: center;
+  color: var(--charcoal);
+  line-height: 1.3;
+}
+
+.shave-dot {
+  color: var(--pole-red);
+}
+
+.shave-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: calc(var(--radius) - 2px);
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.7s ease;
+}
+
+.shave-strip.done .shave-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Clippings that fall off the strip while shaving */
+.hair-bit {
+  position: absolute;
+  z-index: 2;
+  width: 11px;
+  height: 2px;
+  border-radius: 1px;
+  background: #3a332b;
+  pointer-events: none;
+  animation: hair-fall 0.9s ease-in forwards;
+}
+
+@keyframes hair-fall {
+  from {
+    transform: rotate(var(--hr, 0deg));
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110px) rotate(calc(var(--hr, 0deg) + 100deg));
+    opacity: 0;
+  }
+}
+
+.shave-actions {
+  margin-top: 18px;
+  min-height: 28px;
+}
+
+.shave-skip {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brass-dark);
+  cursor: pointer;
+}
+
+.shave-skip:hover {
+  text-decoration: underline;
+}
+
+.shave-skip:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.shave-done-note {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--charcoal);
+  animation: blurb-in 0.4s ease;
+}
+
+/* ============================================================
    INTRO CURTAIN
    ============================================================ */
 .intro {
@@ -2060,6 +2231,17 @@ h1, h2, h3 {
   }
   .hero-line > span {
     animation: none;
+    transform: none;
+  }
+  .pole-burst span,
+  .hair-bit,
+  .hero-pole.turbo .hero-pole-globe {
+    animation: none;
+  }
+  .hero-bg,
+  .hero-content,
+  .hero-ghost-wrap,
+  .hero-pole {
     transform: none;
   }
   .tilt.visible {
