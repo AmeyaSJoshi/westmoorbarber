@@ -3,68 +3,81 @@ import { PhoneIcon, PinIcon, ClockIcon, MailIcon, WalkIcon } from './Icons.jsx'
 import OpenStatus from './OpenStatus.jsx'
 import Reveal from './Reveal.jsx'
 
+const rows = [
+  {
+    Icon: PinIcon,
+    label: 'Address',
+    value: business.address.full,
+    href: business.directionsUrl,
+    external: true,
+    sub: 'Easy parking right out front',
+  },
+  {
+    Icon: PhoneIcon,
+    label: 'Phone',
+    value: business.phoneDisplay,
+    href: business.phoneHref,
+    sub: business.appointments,
+  },
+  {
+    Icon: MailIcon,
+    label: 'Email',
+    value: business.email,
+    href: business.emailHref,
+  },
+  {
+    Icon: ClockIcon,
+    label: 'Hours',
+    value: business.hours.long,
+    sub: business.hours.closed,
+  },
+  {
+    Icon: WalkIcon,
+    label: 'Walk-ins',
+    value: 'Welcome any time a chair is open',
+    sub: `Nearby: ${business.nearbyCities.join(', ')}, and surrounding cities`,
+  },
+]
+
 export default function Location() {
   return (
-    <section className="section section-dark" id="location">
-      <span className="section-ghost" aria-hidden="true">
-        Visit
-      </span>
+    <section className="section location" id="location">
       <div className="container">
-        <Reveal>
-          <p className="section-kicker">Find Us</p>
+        <Reveal className="location-head">
           <h2 className="section-title">On Mary Ave in Sunnyvale.</h2>
           <p className="section-intro">{business.nearbyLine}</p>
+          <div className="location-status">
+            <OpenStatus />
+          </div>
         </Reveal>
 
         <div className="location-grid">
           <Reveal className="location-details">
-            <div className="location-row">
-              <PinIcon />
-              <div>
-                <strong>Address</strong>
-                <a href={business.directionsUrl} target="_blank" rel="noopener noreferrer">
-                  {business.address.full}
-                </a>
-              </div>
-            </div>
-            <div className="location-row">
-              <PhoneIcon />
-              <div>
-                <strong>Phone</strong>
-                <a href={business.phoneHref}>{business.phoneDisplay}</a>
-                <small>{business.appointments}</small>
-              </div>
-            </div>
-            <div className="location-row">
-              <MailIcon />
-              <div>
-                <strong>Email</strong>
-                <a href={business.emailHref}>{business.email}</a>
-              </div>
-            </div>
-            <div className="location-row">
-              <ClockIcon />
-              <div>
-                <strong>Hours</strong>
-                <p>{business.hours.long}</p>
-                <small>{business.hours.closed}</small>
-                <div className="location-open">
-                  <OpenStatus />
+            {rows.map(({ Icon, label, value, href, external, sub }) => (
+              <div className="location-row" key={label}>
+                <Icon />
+                <div>
+                  <span className="location-label">{label}</span>
+                  {href ? (
+                    <a
+                      href={href}
+                      {...(external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                    >
+                      {value}
+                    </a>
+                  ) : (
+                    <p>{value}</p>
+                  )}
+                  {sub && <small>{sub}</small>}
                 </div>
               </div>
-            </div>
-            <div className="location-row">
-              <WalkIcon />
-              <div>
-                <strong>Walk-ins</strong>
-                <p>{business.walkIns} — no online booking needed.</p>
-                <small>Nearby: {business.nearbyCities.join(', ')}, and surrounding cities</small>
-              </div>
-            </div>
+            ))}
 
             <div className="location-ctas">
               <a href={business.phoneHref} className="btn btn-primary">
-                Call Now
+                Call {business.phoneDisplay}
               </a>
               <a
                 href={business.directionsUrl}
@@ -72,22 +85,19 @@ export default function Location() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Get Directions
-              </a>
-              <a href={business.emailHref} className="btn btn-outline">
-                Email Us
+                Get directions
               </a>
             </div>
           </Reveal>
 
           <Reveal className="location-map">
-            <div className="location-map-photo">
+            <figure className="location-map-photo">
               <img
                 src="/images/storefront.jpg"
                 alt="The Westmoor Barber Style Shop storefront with its neon OPEN sign and barber pole"
                 loading="lazy"
               />
-            </div>
+            </figure>
             {/* Replace mapEmbedUrl in src/data/site.js with the official
                 Google Maps embed link (Share > Embed a map) if needed. */}
             <iframe
@@ -97,14 +107,6 @@ export default function Location() {
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
             />
-            <a
-              className="location-map-link"
-              href={business.directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open in Google Maps →
-            </a>
           </Reveal>
         </div>
       </div>

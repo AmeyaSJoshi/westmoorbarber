@@ -6,17 +6,17 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <section className="section section-light" id="faq">
-      <span className="section-ghost" aria-hidden="true">
-        FAQ
-      </span>
-      <div className="container">
-        <Reveal>
-          <p className="section-kicker">Questions</p>
-          <h2 className="section-title">Good to know before you come in.</h2>
+    <section className="section faq" id="faq">
+      <div className="container faq-grid">
+        <Reveal className="faq-head">
+          <h2 className="section-title">
+            Good to know
+            <br />
+            before you come in.
+          </h2>
         </Reveal>
 
-        <div className="faq-list">
+        <Reveal className="faq-list">
           {faqs.map((faq, i) => {
             const isOpen = openIndex === i
             return (
@@ -29,21 +29,17 @@ export default function FAQ() {
                     aria-controls={`faq-panel-${i}`}
                     onClick={() => setOpenIndex(isOpen ? -1 : i)}
                   >
-                    {faq.q}
-                    <span className="faq-icon" aria-hidden="true">
-                      +
-                    </span>
+                    <span>{faq.q}</span>
+                    <span className="faq-icon" aria-hidden="true" />
                   </button>
                 </h3>
-                {isOpen && (
-                  <p className="faq-a" id={`faq-panel-${i}`}>
-                    {faq.a}
-                  </p>
-                )}
+                <div className="faq-panel" id={`faq-panel-${i}`} hidden={!isOpen}>
+                  <p>{faq.a}</p>
+                </div>
               </div>
             )
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   )

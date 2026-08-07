@@ -4,17 +4,27 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        <div className="footer-top">
+          <p className="footer-wordmark">Westmoor</p>
+          <a href={business.phoneHref} className="btn btn-primary">
+            Call {business.phoneDisplay}
+          </a>
+        </div>
+
         <div className="footer-grid">
-          <div>
-            <h3>{business.name}</h3>
-            <p className="footer-tag">Serving Sunnyvale since {business.established}</p>
+          <div className="footer-col">
+            <p className="footer-heading">The shop</p>
             <address>
-              {business.address.full}
+              {business.address.street}
               <br />
-              <a href={business.phoneHref}>{business.phoneDisplay}</a>
+              {business.address.city}, {business.address.state}
               <br />
               <a href={business.emailHref}>{business.email}</a>
             </address>
+          </div>
+
+          <div className="footer-col">
+            <p className="footer-heading">Hours</p>
             <p>
               {business.hours.long}
               <br />
@@ -22,8 +32,8 @@ export default function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Footer navigation">
-            <p className="footer-heading">Quick Links</p>
+          <nav className="footer-col" aria-label="Footer navigation">
+            <p className="footer-heading">Sections</p>
             <ul className="footer-links">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -33,32 +43,17 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div>
-            <p className="footer-heading">Visit Us</p>
-            <p>
-              {business.walkIns}. {business.appointments}.
-            </p>
-            <div className="footer-ctas">
-              <a href={business.phoneHref} className="btn btn-primary">
-                Call Now
-              </a>
-              <a
-                href={business.directionsUrl}
-                className="btn btn-outline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Get Directions
-              </a>
-            </div>
+          <div className="footer-col">
+            <p className="footer-heading">Area</p>
+            <p>{business.nearbyLine}</p>
           </div>
         </div>
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {business.name}. All rights reserved.
+            &copy; {new Date().getFullYear()} {business.name}
           </span>
-          <span>{business.nearbyLine}</span>
+          <span>Serving Sunnyvale since {business.established}</span>
         </div>
       </div>
     </footer>

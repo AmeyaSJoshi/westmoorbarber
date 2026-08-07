@@ -1,26 +1,51 @@
 import { business } from '../data/site.js'
 import { PhoneIcon, PinIcon, ClockIcon, WalkIcon } from './Icons.jsx'
+import OpenStatus from './OpenStatus.jsx'
 
+// The four facts a walk-in customer actually needs, directly under the hero.
 export default function InfoBar() {
   return (
-    <div className="infobar" role="complementary" aria-label="Quick shop info">
+    <div className="infobar" role="complementary" aria-label="Shop details">
       <div className="container infobar-inner">
+        <div className="infobar-status">
+          <OpenStatus />
+        </div>
+
         <a
           className="infobar-item"
           href={business.directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <PinIcon /> {business.address.full}
+          <PinIcon />
+          <span>
+            <strong>{business.address.street}</strong>
+            {business.address.city}, {business.address.state}
+          </span>
         </a>
+
         <a className="infobar-item" href={business.phoneHref}>
-          <PhoneIcon /> {business.phoneDisplay}
+          <PhoneIcon />
+          <span>
+            <strong>{business.phoneDisplay}</strong>
+            {business.appointments}
+          </span>
         </a>
+
         <span className="infobar-item">
-          <ClockIcon /> {business.hours.display}
+          <ClockIcon />
+          <span>
+            <strong>{business.hours.short}</strong>
+            {business.hours.closed}
+          </span>
         </span>
+
         <span className="infobar-item">
-          <WalkIcon /> {business.walkIns} · {business.appointments}
+          <WalkIcon />
+          <span>
+            <strong>{business.walkIns}</strong>
+            No app, no online booking
+          </span>
         </span>
       </div>
     </div>

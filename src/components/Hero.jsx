@@ -1,39 +1,38 @@
 import { useEffect, useRef, useState } from 'react'
 import { business } from '../data/site.js'
-import OpenStatus from './OpenStatus.jsx'
 
 // Badge copy shifts with the time of day.
 function timeBadge() {
   const h = new Date().getHours()
-  if (h >= 5 && h < 11) return 'Fresh cuts before school & work'
+  if (h >= 5 && h < 11) return 'Fresh cuts before school and work'
   if (h >= 11 && h < 16) return 'Walk-ins rolling all afternoon'
   if (h >= 16 && h < 21) return 'Open till 8:30 tonight'
-  return 'See you tomorrow at 8:30 AM'
+  return 'Back at 8:30 tomorrow morning'
 }
 
-// Confetti of scissors and poles that erupts when the pole is clicked.
+// Chips in the three pole colors, thrown when the pole is clicked.
+// Feedback for a deliberate user action, so it stays under reduced motion rules.
 function PoleBurst() {
-  const bits = Array.from({ length: 12 }, (_, i) => ({
-    dx: (Math.random() * 2 - 1) * 130,
-    dy: -50 - Math.random() * 130,
-    rot: (Math.random() * 2 - 1) * 320,
-    delay: Math.random() * 0.12,
-    char: ['✂️', '💈', '✨'][i % 3],
+  const bits = Array.from({ length: 16 }, (_, i) => ({
+    dx: (Math.random() * 2 - 1) * 150,
+    dy: -60 - Math.random() * 150,
+    rot: (Math.random() * 2 - 1) * 420,
+    delay: Math.random() * 0.14,
+    tone: ['red', 'white', 'blue'][i % 3],
   }))
   return (
     <span className="pole-burst" aria-hidden="true">
       {bits.map((b, i) => (
-        <span
+        <i
           key={i}
+          className={`pole-chip tone-${b.tone}`}
           style={{
             '--dx': `${b.dx}px`,
             '--dy': `${b.dy}px`,
             '--rot': `${b.rot}deg`,
             animationDelay: `${b.delay}s`,
           }}
-        >
-          {b.char}
-        </span>
+        />
       ))}
     </span>
   )
@@ -44,8 +43,8 @@ export default function Hero() {
   const [turbo, setTurbo] = useState(false)
   const [burst, setBurst] = useState(0)
 
-  // Mouse parallax — background, ghost year, pole, and content drift
-  // at different depths. Desktop pointers only.
+  // Mouse parallax. Background, year, and pole drift at different depths
+  // so the hero has real physical layering. Desktop pointers only.
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -71,15 +70,15 @@ export default function Hero() {
       <div className="hero-bg">
         <img
           src="/images/interior-wide.jpg"
-          alt="Inside Westmoor Barber Style Shop — vintage red barber chairs on a black-and-white checkered floor"
+          alt="Inside Westmoor Barber Style Shop: vintage red barber chairs on a black-and-white checkered floor"
           fetchpriority="high"
         />
-        <div className="hero-grain" aria-hidden="true" />
       </div>
+      <div className="hero-grain" aria-hidden="true" />
 
-      {/* Giant outlined year drifting behind the headline */}
-      <span className="hero-ghost-wrap" aria-hidden="true">
-        <span className="hero-ghost">1963</span>
+      {/* Giant year set in the negative space behind the headline */}
+      <span className="hero-year" aria-hidden="true">
+        1963
       </span>
 
       {/* CSS recreation of the shop's real pole. Click it. */}
@@ -98,55 +97,30 @@ export default function Hero() {
       </button>
 
       <div className="container hero-content">
-        <span className="badge-1963">
-          {timeBadge()} · Since {business.established}
-        </span>
+        <p className="hero-badge">{timeBadge()}</p>
         <h1 className="hero-title">
           <span className="hero-line">
             <span>Sunnyvale&rsquo;s</span>
           </span>
           <span className="hero-line">
-            <span>Neighborhood</span>
-          </span>
-          <span className="hero-line">
             <span>
-              Barbershop<em className="hero-accent">.</em>
+              barbershop<em>.</em>
             </span>
           </span>
         </h1>
         <p className="hero-sub">
-          Walk in or call ahead for clean cuts, fades, trims, and classic barber service in
-          Sunnyvale, near Los Altos and Mountain View.
+          Clean cuts, fades, and classic barber service on Mary Ave since 1963. Walk in or call
+          ahead.
         </p>
         <div className="hero-ctas">
           <a href={business.phoneHref} className="btn btn-primary">
             Call {business.phoneDisplay}
           </a>
           <a href="#prices" className="btn btn-outline">
-            See Prices
-          </a>
-          <a
-            href={business.directionsUrl}
-            className="btn btn-outline"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Get Directions
+            See prices
           </a>
         </div>
-        <ul className="hero-trust">
-          <li className="hero-trust-pill">
-            <OpenStatus />
-          </li>
-          <li>Since {business.established}</li>
-          <li>{business.walkIns}</li>
-          <li>{business.address.full}</li>
-        </ul>
       </div>
-
-      <a className="hero-scroll" href="#prices" aria-label="Scroll down to prices">
-        <span className="hero-scroll-dot" />
-      </a>
     </section>
   )
 }

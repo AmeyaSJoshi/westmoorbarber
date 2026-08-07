@@ -7,8 +7,7 @@ export default function Gallery() {
   const isOpen = lightbox >= 0
 
   const close = () => setLightbox(-1)
-  const step = (dir) =>
-    setLightbox((i) => (i + dir + gallery.length) % gallery.length)
+  const step = (dir) => setLightbox((i) => (i + dir + gallery.length) % gallery.length)
 
   useEffect(() => {
     if (!isOpen) return
@@ -26,17 +25,13 @@ export default function Gallery() {
   }, [isOpen])
 
   return (
-    <section className="section section-dark" id="gallery">
-      <span className="section-ghost" aria-hidden="true">
-        Shop
-      </span>
+    <section className="section gallery" id="gallery">
       <div className="container">
-        <Reveal>
-          <p className="section-kicker">The Shop</p>
+        <Reveal className="gallery-head">
+          <p className="section-kicker">The shop</p>
           <h2 className="section-title">Take a look around.</h2>
           <p className="section-intro">
-            Real photos of the real shop — the chairs, the pole, and the storefront on Mary Ave.
-            Tap any photo for a closer look.
+            Real photos of the real shop: the chairs, the pole, and the storefront on Mary Ave.
           </p>
         </Reveal>
 
@@ -46,21 +41,17 @@ export default function Gallery() {
               key={photo.src}
               as="button"
               type="button"
-              className={`gallery-item tilt${photo.featured ? ' is-featured' : ''}`}
+              className={`gallery-item${photo.featured ? ' is-featured' : ''}`}
               onClick={() => setLightbox(i)}
-              aria-label={`View larger — ${photo.caption}`}
+              aria-label={`View larger: ${photo.caption}`}
             >
-              <img src={photo.src} alt={photo.alt} loading="lazy" />
-              <span className="gallery-tag">{photo.category}</span>
+              <span className="gallery-frame">
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+              </span>
               <span className="gallery-caption">{photo.caption}</span>
             </Reveal>
           ))}
         </div>
-
-        <p className="gallery-note">
-          Fresh-cut photos — fades, tapers, and beard work — coming soon. Stop by and yours could
-          be up here.
-        </p>
       </div>
 
       {isOpen && (
@@ -73,18 +64,33 @@ export default function Gallery() {
             if (e.target === e.currentTarget) close()
           }}
         >
-          <button type="button" className="lightbox-close" onClick={close} aria-label="Close photo viewer">
-            ×
+          <button
+            type="button"
+            className="lightbox-close"
+            onClick={close}
+            aria-label="Close photo viewer"
+          >
+            Close
           </button>
-          <button type="button" className="lightbox-nav lightbox-prev" onClick={() => step(-1)} aria-label="Previous photo">
-            ‹
+          <button
+            type="button"
+            className="lightbox-nav lightbox-prev"
+            onClick={() => step(-1)}
+            aria-label="Previous photo"
+          >
+            <span aria-hidden="true">&#8249;</span>
           </button>
           <figure className="lightbox-figure">
             <img src={gallery[lightbox].src} alt={gallery[lightbox].alt} />
             <figcaption className="lightbox-caption">{gallery[lightbox].caption}</figcaption>
           </figure>
-          <button type="button" className="lightbox-nav lightbox-next" onClick={() => step(1)} aria-label="Next photo">
-            ›
+          <button
+            type="button"
+            className="lightbox-nav lightbox-next"
+            onClick={() => step(1)}
+            aria-label="Next photo"
+          >
+            <span aria-hidden="true">&#8250;</span>
           </button>
         </div>
       )}

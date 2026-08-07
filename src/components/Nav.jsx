@@ -8,12 +8,14 @@ export default function Nav() {
     <header className="nav">
       <div className="container nav-inner">
         <a href="#home" className="nav-brand" onClick={() => setOpen(false)}>
-          <span className="nav-brand-name nav-brand-full">{business.name}</span>
-          <span className="nav-brand-name nav-brand-short">{business.shortName}</span>
-          <span className="nav-brand-sub">Sunnyvale · Since {business.established}</span>
+          <span className="nav-mark" aria-hidden="true" />
+          <span className="nav-brand-text">
+            <span className="nav-brand-name">Westmoor</span>
+            <span className="nav-brand-sub">Barber Style Shop</span>
+          </span>
         </a>
 
-        <nav aria-label="Main navigation">
+        <nav className="nav-links-wrap" aria-label="Main navigation">
           <ul className="nav-links">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -24,19 +26,17 @@ export default function Nav() {
         </nav>
 
         <div className="nav-actions">
-          <span className="nav-walkins">{business.walkIns}</span>
           <a href={business.phoneHref} className="btn btn-primary nav-call">
-            Call Now
+            Call
           </a>
           <button
             type="button"
-            className="nav-toggle"
+            className={`nav-toggle${open ? ' is-open' : ''}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((v) => !v)}
           >
-            <span />
             <span />
             <span />
           </button>
@@ -54,8 +54,10 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <p className="nav-mobile-walkins">
-            {business.walkIns} · {business.hours.display}
+          <p className="nav-mobile-note">
+            {business.walkIns}
+            <br />
+            {business.hours.display}
           </p>
         </div>
       )}

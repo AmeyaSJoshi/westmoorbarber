@@ -1,89 +1,69 @@
-import { useState } from 'react'
 import { business, pricing, styles } from '../data/site.js'
 import Reveal from './Reveal.jsx'
 
-// Interactive style picker — tap a style, read what it gets you.
-// The point it makes quietly: every one of these is the same price.
-function StylePicker() {
-  const [active, setActive] = useState(0)
-
-  return (
-    <Reveal className="style-picker">
-      <h3>Whatever you&rsquo;re going for, it&rsquo;s the same price.</h3>
-      <div className="style-chips" role="tablist" aria-label="Popular styles">
-        {styles.map((style, i) => (
-          <button
-            key={style.name}
-            type="button"
-            role="tab"
-            aria-selected={i === active}
-            className={`style-chip${i === active ? ' active' : ''}`}
-            onClick={() => setActive(i)}
-          >
-            {style.name}
-          </button>
-        ))}
-      </div>
-      <p className="style-blurb" key={styles[active].name} role="tabpanel">
-        {styles[active].blurb}
-      </p>
-    </Reveal>
-  )
-}
-
+// The price board. This is the one section that inverts to light:
+// it is the wall sign, and it is the moment the visitor decides.
 export default function Pricing() {
   const { haircut, senior } = pricing
 
   return (
-    <section className="section section-light" id="prices">
-      <span className="section-ghost" aria-hidden="true">
-        Prices
-      </span>
+    <section className="section board" id="prices">
       <div className="container">
-        <Reveal>
-          <p className="section-kicker">Prices</p>
-          <h2 className="section-title">The price list is short on purpose.</h2>
-          <p className="section-intro">
-            No tiers, no add-ons, no apps. Two prices — that&rsquo;s the whole menu, and it has
-            been that way for a long time.
-          </p>
+        <Reveal className="board-head">
+          <p className="section-kicker">Price board</p>
+          <h2 className="board-title">Two prices. That is the whole menu.</h2>
         </Reveal>
 
-        <div className="price-cards">
-          <Reveal className="price-card price-card-main tilt" as="article">
-            <div className="price-pole" aria-hidden="true" />
-            <h3 className="price-name">{haircut.name}</h3>
-            <p className="price-amount">{haircut.price}</p>
-            <p className="price-desc">{haircut.description}</p>
-            <div className="price-meta">
-              <span>{haircut.duration}</span>
-              <span>{haircut.note}</span>
-            </div>
-            <a href={business.phoneHref} className="btn btn-dark price-btn">
-              Call {business.phoneDisplay}
-            </a>
+        <div className="board-rows">
+          <Reveal className="board-row" as="article">
+            <h3 className="board-name">{haircut.name}</h3>
+            <p className="board-amount">
+              <span className="board-currency">$</span>
+              {haircut.price}
+            </p>
+            <p className="board-desc">{haircut.description}</p>
+            <p className="board-meta">
+              {haircut.duration}
+              <span className="board-rule" aria-hidden="true" />
+              {haircut.note}
+            </p>
           </Reveal>
 
-          <Reveal className="price-card tilt" as="article">
-            <span className="price-save">Save $10</span>
-            <h3 className="price-name">{senior.name}</h3>
-            <p className="price-amount">{senior.price}</p>
-            <p className="price-desc">{senior.description}</p>
-            <div className="price-meta">
-              <span>{senior.duration}</span>
-              <span>{senior.note}</span>
-            </div>
-            <a href={business.phoneHref} className="btn btn-ghost-dark price-btn">
-              Call to Book
-            </a>
+          <Reveal className="board-row is-senior" as="article">
+            <h3 className="board-name">
+              {senior.name}
+              <span className="board-flag">$10 less</span>
+            </h3>
+            <p className="board-amount">
+              <span className="board-currency">$</span>
+              {senior.price}
+            </p>
+            <p className="board-desc">{senior.description}</p>
+            <p className="board-meta">
+              {senior.duration}
+              <span className="board-rule" aria-hidden="true" />
+              {senior.note}
+            </p>
           </Reveal>
         </div>
 
-        <StylePicker />
+        <Reveal className="board-covers">
+          <p className="board-covers-label">One price covers all of it</p>
+          <ul className="board-tags">
+            {styles.map((style) => (
+              <li key={style}>{style}</li>
+            ))}
+          </ul>
+        </Reveal>
 
-        <p className="services-note">
-          Prices shown are typical — call {business.phoneDisplay} to confirm current pricing.
-        </p>
+        <div className="board-foot">
+          <p className="board-note">
+            Prices shown are typical. Call to confirm current pricing before you come in.
+          </p>
+          <a href={business.phoneHref} className="btn btn-invert">
+            Call {business.phoneDisplay}
+          </a>
+        </div>
       </div>
     </section>
   )

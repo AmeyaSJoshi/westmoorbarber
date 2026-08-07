@@ -1,4 +1,4 @@
-// Small inline SVG icon set — no icon library dependency.
+// Small inline SVG icon set, no icon library dependency.
 const base = {
   width: 18,
   height: 18,
