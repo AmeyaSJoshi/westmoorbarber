@@ -22,11 +22,7 @@ export default function Pricing() {
               {haircut.price}
             </p>
             <p className="board-desc">{haircut.description}</p>
-            <p className="board-meta">
-              {haircut.duration}
-              <span className="board-rule" aria-hidden="true" />
-              {haircut.note}
-            </p>
+            <p className="board-meta">{haircut.note}</p>
           </Reveal>
 
           <Reveal className="board-row is-senior" as="article">
@@ -39,11 +35,7 @@ export default function Pricing() {
               {senior.price}
             </p>
             <p className="board-desc">{senior.description}</p>
-            <p className="board-meta">
-              {senior.duration}
-              <span className="board-rule" aria-hidden="true" />
-              {senior.note}
-            </p>
+            <p className="board-meta">{senior.note}</p>
           </Reveal>
         </div>
 

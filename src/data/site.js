@@ -52,7 +52,6 @@ export const pricing = {
     price: '30', // PLACEHOLDER - confirm with owner
     description:
       'Any cut, any style. Fade, taper, crop, classic, or longer on top. Scissors, clippers, and a clean finish around the neck and ears.',
-    duration: '30 to 40 min',
     note: 'Walk in or call ahead',
   },
   senior: {
@@ -60,7 +59,6 @@ export const pricing = {
     price: '20', // PLACEHOLDER - always $10 less than the regular cut
     description:
       'Same chair, same care, ten dollars less. For our senior customers, including plenty who have been coming since the beginning.',
-    duration: 'About 30 min',
     note: 'Walk in any time',
   },
 }
